@@ -117,9 +117,9 @@ export const ImageSpoiler: React.FC<Props> = ({ revealed }) => {
 
   return (
     <div
-      className={`absolute inset-0 z-10 flex items-center justify-center transition-all duration-500 select-none ${
+      className={`absolute inset-0 z-10 flex items-center justify-center select-none ${
         revealed
-          ? 'opacity-0 scale-105 pointer-events-none'
+          ? 'transition-all duration-500 opacity-0 scale-105 pointer-events-none'
           : 'opacity-100 scale-100'
       }`}
       aria-hidden={revealed}

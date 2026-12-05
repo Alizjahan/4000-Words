@@ -184,12 +184,18 @@ export const VocabularyPlayer: React.FC<Props> = ({
       if (rating === 'unknown' && !requeuedIds[word.id]) {
         setRequeuedIds((prev) => ({ ...prev, [word.id]: true }));
         setSessionWords((prev) => [...prev, word]);
+        setStep('typing');
+        setTypingStats(null);
+        setSelectedRatingIdx(null);
         setCurrentIndex((prev) => prev + 1);
         return;
       }
     }
 
     if (currentIndex < sessionWords.length - 1) {
+      setStep('typing');
+      setTypingStats(null);
+      setSelectedRatingIdx(null);
       setCurrentIndex((prev) => prev + 1);
     } else {
       onBack();
@@ -312,6 +318,9 @@ export const VocabularyPlayer: React.FC<Props> = ({
             onClick={() => {
               if (currentIndex > 0) {
                 VocabularyMediaService.stop();
+                setStep('typing');
+                setTypingStats(null);
+                setSelectedRatingIdx(null);
                 setCurrentIndex((prev) => Math.max(0, prev - 1));
               }
             }}
@@ -326,6 +335,9 @@ export const VocabularyPlayer: React.FC<Props> = ({
             onClick={() => {
               if (currentIndex < sessionWords.length - 1) {
                 VocabularyMediaService.stop();
+                setStep('typing');
+                setTypingStats(null);
+                setSelectedRatingIdx(null);
                 setCurrentIndex((prev) => Math.min(sessionWords.length - 1, prev + 1));
               }
             }}
@@ -414,12 +426,14 @@ export const VocabularyPlayer: React.FC<Props> = ({
                   key={word.image}
                   src={VocabularyMediaService.resolveImage(word.image)}
                   alt={word.word}
-                  className={`w-full h-full object-cover transition-all duration-500 ${
-                    step === 'rating' ? 'blur-0 scale-100 opacity-100' : 'blur-2xl scale-110 opacity-35'
+                  className={`w-full h-full object-cover ${
+                    step === 'rating'
+                      ? 'transition-all duration-500 blur-0 scale-100 opacity-100'
+                      : 'blur-2xl scale-110 opacity-35'
                   }`}
                   onError={() => setImageError(true)}
                 />
-                <ImageSpoiler revealed={step === 'rating'} />
+                <ImageSpoiler key={word.id} revealed={step === 'rating'} />
               </>
             ) : (
               <div className="flex flex-col items-center justify-center gap-2 text-app-muted p-4">
