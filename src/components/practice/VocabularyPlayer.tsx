@@ -3,6 +3,7 @@ import { Volume2, ArrowLeft, Image as ImageIcon, ChevronLeft, ChevronRight, Ligh
 import { EEWWord } from '../../data/vocabulary/eew_books';
 import { WORD_TRANSLATIONS_FA } from '../../data/vocabulary/word_translations_fa';
 import { TypingEngine } from '../typing/TypingEngine';
+import { ImageSpoiler } from '../common/ImageSpoiler';
 import {
   vocabProgressService,
   Rating,
@@ -408,13 +409,18 @@ export const VocabularyPlayer: React.FC<Props> = ({
 
           <div className="aspect-square max-h-[136px] sm:max-h-[190px] md:max-h-[260px] w-full mx-auto bg-app-elevated/40 rounded-xl border border-app overflow-hidden flex items-center justify-center relative">
             {word.image && !imageError ? (
-              <img
-                key={word.image}
-                src={VocabularyMediaService.resolveImage(word.image)}
-                alt={word.word}
-                className="w-full h-full object-cover"
-                onError={() => setImageError(true)}
-              />
+              <>
+                <img
+                  key={word.image}
+                  src={VocabularyMediaService.resolveImage(word.image)}
+                  alt={word.word}
+                  className={`w-full h-full object-cover transition-all duration-500 ${
+                    step === 'rating' ? 'blur-0 scale-100 opacity-100' : 'blur-2xl scale-110 opacity-35'
+                  }`}
+                  onError={() => setImageError(true)}
+                />
+                <ImageSpoiler revealed={step === 'rating'} />
+              </>
             ) : (
               <div className="flex flex-col items-center justify-center gap-2 text-app-muted p-4">
                 <ImageIcon className="w-10 h-10 opacity-40" />
