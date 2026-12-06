@@ -361,7 +361,7 @@ export const WORD_TRANSLATIONS_FA: Record<string, string> = {
   "water": "آب",
   "alive": "زنده",
   "bone": "استخوان",
-  "bother": "آزار دادن",
+  "bother": "زحمت کشیدن / به خود زحمت دادن",
   "captain": "کاپیتان",
   "conclusion": "نتیجه‌گیری",
   "doubt": "شک / تردید",
